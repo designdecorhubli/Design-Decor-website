@@ -66,6 +66,19 @@ Section order required:
 - ✅ FAQ accordion, Services bento grid, Portfolio asymmetric grid, Process timeline, Testimonials, Contact form
 - ✅ Warm-minimal × luxe-dark aesthetic with brass (#B8996F) accent throughout
 
+### Iteration 3 (2026-05-25)
+- ✅ Replaced **portfolio photos** with practical Indian apartment imagery (compact 2BHK kitchen, family living room, modest bedroom, 1BHK studio, 3BHK apartment) — Pexels 6585627 / 1599791 / 6480198 / 271624 / 6585766. Section copy updated to *"Real homes, practical craft."*
+- ✅ **Photo-realistic configurator** — replaced illustrated SVG with photo + SVG-overlay system:
+  - Kitchen base: real photograph (Unsplash 1556910096) — white modular kitchen with subway tile + granite
+  - Wardrobe base: real photograph (Pexels 7535012) — built-in wardrobe with hanging clothes + mirrors
+  - SVG polygons overlay the cabinet / countertop / backsplash / wall / laminate / glass / wood regions on top of the photograph using `mix-blend-mode: multiply` — the photo's natural lighting, shadows and texture pass through while the chosen swatch tints each surface
+  - Adaptive blend opacity per luminance (`pickBlend`) so light pastels and dark espressos both look real
+  - Brass-gradient hardware overlays + gloss highlight for matte/gloss finish
+  - Floating "Material chips" overlay on the photo confirms what is applied (Cabinet · Carrara White, Counter · Carrara Marble, etc.)
+  - 3D parallax wrapper removed (would distort the flat photograph)
+- ✅ Header tag now reads **"Live Photo Preview"** with pulsing dot
+- ✅ Backend 14/14 + Frontend 13/13 tests PASS, zero console errors
+
 ### Iteration 2 (2026-05-25)
 - ✅ Re-located studio identity from "Bengaluru" to **Hubballi** across header, hero, FAQ, process, contact, portfolio (Vidyanagar/Gokul Road/Keshwapur/Navanagar Hubballi + Dharwad), testimonials and meta description.
 - ✅ Configurator upgraded from flat 2D to **modern 3D / isometric**:
