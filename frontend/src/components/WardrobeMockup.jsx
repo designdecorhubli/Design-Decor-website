@@ -48,7 +48,7 @@ const WardrobeMockup = ({ config, className = "" }) => {
       {/* Floor planks */}
       {Array.from({ length: 8 }).map((_, i) => (
         <line
-          key={i}
+          key={`plank-${i * 160}`}
           x1={i * 160}
           y1="560"
           x2={i * 160 - 60}
@@ -127,7 +127,7 @@ const WardrobeMockup = ({ config, className = "" }) => {
           // Hinged — 4 doors
           <g data-testid="wardrobe-door-hinged">
             {[420, 590, 760, 930].map((x, i) => (
-              <g key={i}>
+              <g key={`door-${x}`}>
                 <rect x={x} y="92" width="160" height="468" fill="url(#wLaminate)" />
                 {glass !== "transparent" && (
                   <rect x={x + 14} y="108" width="132" height="170" fill={glass} />

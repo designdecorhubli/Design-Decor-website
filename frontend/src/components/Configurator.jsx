@@ -2,115 +2,17 @@ import React, { useEffect, useMemo, useState } from "react";
 import KitchenMockup from "./KitchenMockup";
 import WardrobeMockup from "./WardrobeMockup";
 import LeadCaptureModal from "./LeadCaptureModal";
+import { PresetGrid, KitchenControls, WardrobeControls } from "./ConfiguratorControls";
 import {
   KITCHEN_SWATCHES,
   KITCHEN_PRESETS,
   WARDROBE_SWATCHES,
   WARDROBE_PRESETS,
-  lookupName,
 } from "../data/designOptions";
 import { Bookmark, Send, RefreshCw, GitCompareArrows, ChefHat, Shirt } from "lucide-react";
 
 const INITIAL_KITCHEN = KITCHEN_PRESETS[0].config;
 const INITIAL_WARDROBE = WARDROBE_PRESETS[0].config;
-
-// ---------- Swatch / Chip primitives ----------
-const Swatch = ({ option, active, onClick, testid }) => {
-  const isColor = option.hex && option.hex !== "transparent";
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      data-testid={testid}
-      title={option.name}
-      className={`group relative flex h-9 w-9 items-center justify-center transition-all duration-300 ease-out ${
-        active ? "ring-2 ring-offset-2 ring-offset-[#0A0A0A] ring-[#B8996F]" : "ring-1 ring-white/15 hover:ring-white/40"
-      }`}
-      style={{ borderRadius: 0 }}
-    >
-      {isColor ? (
-        <span
-          aria-hidden
-          className="block h-full w-full"
-          style={{ backgroundColor: option.hex }}
-        />
-      ) : (
-        <span
-          aria-hidden
-          className="block h-full w-full bg-[repeating-linear-gradient(45deg,#3a3a3a_0_4px,#222_4px_8px)]"
-        />
-      )}
-    </button>
-  );
-};
-
-const OptionRow = ({ label, options, value, onChange, idPrefix }) => (
-  <div className="border-b border-white/10 py-4">
-    <div className="mb-3 flex items-baseline justify-between gap-3">
-      <span className="text-[10px] uppercase tracking-[0.22em] text-white/55">{label}</span>
-      <span className="font-[Outfit] text-[11px] text-white/80" data-testid={`${idPrefix}-current-name`}>
-        {lookupName(options, value)}
-      </span>
-    </div>
-    <div className="flex flex-wrap gap-2">
-      {options.map((opt) => (
-        <Swatch
-          key={opt.id}
-          option={opt}
-          active={value === opt.id}
-          onClick={() => onChange(opt.id)}
-          testid={`${idPrefix}-swatch-${opt.id}`}
-        />
-      ))}
-    </div>
-  </div>
-);
-
-const ChoicePills = ({ label, options, value, onChange, idPrefix }) => (
-  <div className="border-b border-white/10 py-4">
-    <span className="mb-3 block text-[10px] uppercase tracking-[0.22em] text-white/55">{label}</span>
-    <div className="flex flex-wrap gap-2">
-      {options.map((opt) => (
-        <button
-          key={opt.id}
-          type="button"
-          onClick={() => onChange(opt.id)}
-          data-testid={`${idPrefix}-pill-${opt.id}`}
-          className={`px-3 py-1.5 text-[11px] uppercase tracking-[0.18em] transition-colors duration-300 ${
-            value === opt.id
-              ? "bg-[#B8996F] text-[#0A0A0A]"
-              : "bg-white/5 text-white/70 hover:bg-white/10 hover:text-white"
-          }`}
-        >
-          {opt.name}
-        </button>
-      ))}
-    </div>
-  </div>
-);
-
-const PresetGrid = ({ presets, activeId, onPick, idPrefix }) => (
-  <div className="grid grid-cols-2 gap-2">
-    {presets.map((p) => (
-      <button
-        key={p.id}
-        type="button"
-        onClick={() => onPick(p)}
-        data-testid={`${idPrefix}-preset-${p.id}`}
-        className={`group relative overflow-hidden border px-3 py-3 text-left transition-all duration-300 ${
-          activeId === p.id
-            ? "border-[#B8996F] bg-[#B8996F]/10"
-            : "border-white/10 bg-white/[0.02] hover:border-white/30 hover:bg-white/[0.04]"
-        }`}
-      >
-        <span className="block text-[10px] uppercase tracking-[0.22em] text-white/45">Preset</span>
-        <span className="mt-1 block font-[Cormorant_Garamond] text-lg leading-tight text-white">
-          {p.name}
-        </span>
-      </button>
-    ))}
-  </div>
-);
 
 // ---------- Before / After overlay ----------
 const BeforeAfter = ({ beforeChild, afterChild, position, onMove }) => (
@@ -203,8 +105,8 @@ const Configurator = () => {
     try {
       const raw = localStorage.getItem("dd_saved_designs");
       if (raw) setSavedDesigns(JSON.parse(raw));
-    } catch (_) {
-      /* noop */
+    } catch (err) {
+      console.warn("Could not load saved designs", err);
     }
   }, []);
 
@@ -212,8 +114,8 @@ const Configurator = () => {
     setSavedDesigns(list);
     try {
       localStorage.setItem("dd_saved_designs", JSON.stringify(list));
-    } catch (_) {
-      /* noop */
+    } catch (err) {
+      console.warn("Could not persist saved designs", err);
     }
   };
 
@@ -246,7 +148,7 @@ const Configurator = () => {
   const activePresetId = useMemo(() => {
     const list = isKitchen ? KITCHEN_PRESETS : WARDROBE_PRESETS;
     return list.find((p) => JSON.stringify(p.config) === JSON.stringify(currentConfig))?.id || null;
-  }, [isKitchen, currentConfig]);
+  }, [isKitchen, currentConfig]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const saveDesign = async () => {
     const design = {
@@ -274,8 +176,8 @@ const Configurator = () => {
           label: design.label,
         }),
       });
-    } catch (_) {
-      /* noop */
+    } catch (err) {
+      console.warn("Design API save failed", err);
     }
   };
 
@@ -474,102 +376,17 @@ const Configurator = () => {
               </div>
 
               {isKitchen ? (
-                <>
-                  <OptionRow
-                    label="Cabinet Color"
-                    options={KITCHEN_SWATCHES.cabinet}
-                    value={kitchen.cabinet}
-                    onChange={(v) => setKitchenField("cabinet", v)}
-                    idPrefix="kitchen-cabinet"
-                  />
-                  <OptionRow
-                    label="Countertop Finish"
-                    options={KITCHEN_SWATCHES.countertop}
-                    value={kitchen.countertop}
-                    onChange={(v) => setKitchenField("countertop", v)}
-                    idPrefix="kitchen-countertop"
-                  />
-                  <OptionRow
-                    label="Backsplash"
-                    options={KITCHEN_SWATCHES.backsplash}
-                    value={kitchen.backsplash}
-                    onChange={(v) => setKitchenField("backsplash", v)}
-                    idPrefix="kitchen-backsplash"
-                  />
-                  <OptionRow
-                    label="Wall Paint"
-                    options={KITCHEN_SWATCHES.wall}
-                    value={kitchen.wall}
-                    onChange={(v) => setKitchenField("wall", v)}
-                    idPrefix="kitchen-wall"
-                  />
-                  <OptionRow
-                    label="Handle Finish"
-                    options={KITCHEN_SWATCHES.handle}
-                    value={kitchen.handle}
-                    onChange={(v) => setKitchenField("handle", v)}
-                    idPrefix="kitchen-handle"
-                  />
-                  <OptionRow
-                    label="Wood Texture"
-                    options={KITCHEN_SWATCHES.wood}
-                    value={kitchen.wood}
-                    onChange={(v) => setKitchenField("wood", v)}
-                    idPrefix="kitchen-wood"
-                  />
-                  <ChoicePills
-                    label="Finish"
-                    options={KITCHEN_SWATCHES.finish}
-                    value={kitchen.finish}
-                    onChange={(v) => setKitchenField("finish", v)}
-                    idPrefix="kitchen-finish"
-                  />
-                </>
+                <KitchenControls
+                  config={kitchen}
+                  swatches={KITCHEN_SWATCHES}
+                  onChange={setKitchenField}
+                />
               ) : (
-                <>
-                  <OptionRow
-                    label="Laminate"
-                    options={WARDROBE_SWATCHES.laminate}
-                    value={wardrobe.laminate}
-                    onChange={(v) => setWardrobeField("laminate", v)}
-                    idPrefix="wardrobe-laminate"
-                  />
-                  <ChoicePills
-                    label="Door Style"
-                    options={WARDROBE_SWATCHES.doorStyle}
-                    value={wardrobe.doorStyle}
-                    onChange={(v) => setWardrobeField("doorStyle", v)}
-                    idPrefix="wardrobe-doorstyle"
-                  />
-                  <OptionRow
-                    label="Glass Finish"
-                    options={WARDROBE_SWATCHES.glass}
-                    value={wardrobe.glass}
-                    onChange={(v) => setWardrobeField("glass", v)}
-                    idPrefix="wardrobe-glass"
-                  />
-                  <OptionRow
-                    label="Wood Texture"
-                    options={WARDROBE_SWATCHES.wood}
-                    value={wardrobe.wood}
-                    onChange={(v) => setWardrobeField("wood", v)}
-                    idPrefix="wardrobe-wood"
-                  />
-                  <OptionRow
-                    label="Handle Finish"
-                    options={WARDROBE_SWATCHES.handle}
-                    value={wardrobe.handle}
-                    onChange={(v) => setWardrobeField("handle", v)}
-                    idPrefix="wardrobe-handle"
-                  />
-                  <OptionRow
-                    label="Wall Color"
-                    options={WARDROBE_SWATCHES.wall}
-                    value={wardrobe.wall}
-                    onChange={(v) => setWardrobeField("wall", v)}
-                    idPrefix="wardrobe-wall"
-                  />
-                </>
+                <WardrobeControls
+                  config={wardrobe}
+                  swatches={WARDROBE_SWATCHES}
+                  onChange={setWardrobeField}
+                />
               )}
             </div>
           </div>

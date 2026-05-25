@@ -65,8 +65,8 @@ const KitchenMockup = ({ config, className = "" }) => {
       {/* Floor */}
       <rect x="0" y="520" width="1200" height="200" fill="url(#kFloor)" />
       {/* Floor planks subtle lines */}
-      {[60, 220, 380, 540, 700, 860, 1020].map((x, i) => (
-        <line key={i} x1={x} y1="520" x2={x - 40} y2="720" stroke="rgba(255,255,255,0.04)" strokeWidth="1" />
+      {[60, 220, 380, 540, 700, 860, 1020].map((x) => (
+        <line key={`fp-${x}`} x1={x} y1="520" x2={x - 40} y2="720" stroke="rgba(255,255,255,0.04)" strokeWidth="1" />
       ))}
 
       {/* Window with morning light */}
@@ -92,12 +92,12 @@ const KitchenMockup = ({ config, className = "" }) => {
         {/* Cabinet door dividers */}
         {[40, 230, 420, 610, 800].map((x, i) =>
           i < 4 ? (
-            <line key={i} x1={x + 190} y1="180" x2={x + 190} y2="340" stroke={darken(cabinet, 30)} strokeWidth="1.5" />
+            <line key={`div-${x}`} x1={x + 190} y1="180" x2={x + 190} y2="340" stroke={darken(cabinet, 30)} strokeWidth="1.5" />
           ) : null
         )}
         {/* Handles */}
-        {[140, 330, 520, 710].map((x, i) => (
-          <rect key={i} x={x - 18} y="325" width="36" height="4" rx="2" fill={handle} />
+        {[140, 330, 520, 710].map((x) => (
+          <rect key={`uh-${x}`} x={x - 18} y="325" width="36" height="4" rx="2" fill={handle} />
         ))}
         {isGloss && <rect x="40" y="180" width="760" height="160" fill="url(#kGloss)" />}
       </g>
@@ -199,8 +199,8 @@ const KitchenMockup = ({ config, className = "" }) => {
       {/* Stove top */}
       <g>
         <rect x="920" y="426" width="160" height="22" rx="2" fill="#0c0c0c" opacity="0.85" />
-        {[955, 1000, 1045].map((cx, i) => (
-          <circle key={i} cx={cx} cy="437" r="8" fill="#1a1a1a" stroke={handle} strokeWidth="0.8" />
+        {[955, 1000, 1045].map((cx) => (
+          <circle key={`burner-${cx}`} cx={cx} cy="437" r="8" fill="#1a1a1a" stroke={handle} strokeWidth="0.8" />
         ))}
       </g>
 
