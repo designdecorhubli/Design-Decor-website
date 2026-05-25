@@ -3,42 +3,42 @@ import React from "react";
 const ITEMS = [
   {
     id: "ivory-residence",
-    title: "Ivory Residence",
+    title: "Ivory Apartment",
     place: "Vidyanagar, Hubballi",
     tag: "3BHK · Turnkey",
-    img: "https://images.pexels.com/photos/7148841/pexels-photo-7148841.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    img: "https://images.pexels.com/photos/6585627/pexels-photo-6585627.jpeg?auto=compress&cs=tinysrgb&w=1200",
     span: "md:col-span-7 md:row-span-2",
   },
   {
     id: "walnut-kitchen",
-    title: "Walnut Galley Kitchen",
+    title: "Compact Modular Kitchen",
     place: "Gokul Road, Hubballi",
-    tag: "Modular Kitchen",
-    img: "https://images.pexels.com/photos/13722854/pexels-photo-13722854.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    tag: "2BHK Kitchen",
+    img: "https://images.pexels.com/photos/1599791/pexels-photo-1599791.jpeg?auto=compress&cs=tinysrgb&w=1200",
     span: "md:col-span-5",
   },
   {
     id: "smoked-wardrobe",
-    title: "Smoked Oak Wardrobe",
+    title: "Bedroom & Wardrobe",
     place: "Keshwapur, Hubballi",
     tag: "Bedroom · Wardrobe",
-    img: "https://images.pexels.com/photos/7535012/pexels-photo-7535012.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    img: "https://images.pexels.com/photos/6480198/pexels-photo-6480198.jpeg?auto=compress&cs=tinysrgb&w=1200",
     span: "md:col-span-5",
   },
   {
     id: "linen-apartment",
-    title: "Linen Apartment",
+    title: "Studio Apartment",
     place: "Navanagar, Hubballi",
-    tag: "2BHK · Renovation",
-    img: "https://images.unsplash.com/photo-1779230912036-d3fe2e748e99?auto=format&fit=crop&w=1200&q=80",
+    tag: "1BHK · Renovation",
+    img: "https://images.pexels.com/photos/271624/pexels-photo-271624.jpeg?auto=compress&cs=tinysrgb&w=1200",
     span: "md:col-span-6",
   },
   {
     id: "espresso-loft",
-    title: "Espresso Loft",
+    title: "Family Living Room",
     place: "Saptapur, Dharwad",
     tag: "Living · Dining",
-    img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
+    img: "https://images.pexels.com/photos/6585766/pexels-photo-6585766.jpeg?auto=compress&cs=tinysrgb&w=1200",
     span: "md:col-span-6",
   },
 ];
@@ -54,13 +54,14 @@ const Portfolio = () => (
         <div className="md:col-span-8">
           <span className="text-[10px] uppercase tracking-[0.32em] text-[#B8996F]">04 · Portfolio</span>
           <h2 className="mt-4 font-[Cormorant_Garamond] text-4xl font-light leading-[1.02] tracking-tight sm:text-5xl lg:text-6xl">
-            Recently<br /> <span className="italic text-[#B8996F]">delivered</span> homes.
+            Real homes,<br /> <span className="italic text-[#B8996F]">practical</span> craft.
           </h2>
         </div>
         <div className="md:col-span-4">
           <p className="font-[Outfit] text-base leading-relaxed text-white/65">
-            A small selection from the last 12 months across Hubballi and Dharwad — every project designed
-            with the same configurator you just used above.
+            Compact 2BHKs, family living rooms and modular kitchens across
+            Hubballi and Dharwad — designed for everyday Indian apartments,
+            not magazine sets.
           </p>
         </div>
       </div>

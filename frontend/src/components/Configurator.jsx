@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useState } from "react";
 import KitchenMockup from "./KitchenMockup";
 import WardrobeMockup from "./WardrobeMockup";
 import LeadCaptureModal from "./LeadCaptureModal";
-import ParallaxStage from "./ParallaxStage";
 import { PresetGrid, KitchenControls, WardrobeControls } from "./ConfiguratorControls";
 import {
   KITCHEN_SWATCHES,
@@ -270,7 +269,7 @@ const Configurator = () => {
               {/* 3D badge */}
               <div className="pointer-events-none absolute left-4 top-4 z-20 flex items-center gap-2 bg-black/55 px-2.5 py-1 text-[9px] uppercase tracking-[0.28em] text-[#B8996F] backdrop-blur">
                 <span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-[#B8996F]" />
-                3D Live Preview
+                Live Photo Preview
               </div>
               <div className="relative">
                 {showCompare ? (
@@ -293,20 +292,18 @@ const Configurator = () => {
                     }
                   />
                 ) : (
-                  <ParallaxStage intensity={5}>
-                    {isKitchen ? (
-                      <KitchenMockup config={kitchen} />
-                    ) : (
-                      <WardrobeMockup config={wardrobe} />
-                    )}
-                  </ParallaxStage>
+                  isKitchen ? (
+                    <KitchenMockup config={kitchen} />
+                  ) : (
+                    <WardrobeMockup config={wardrobe} />
+                  )
                 )}
               </div>
 
               {/* Action row */}
               <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 px-4 py-4">
                 <div className="font-[Outfit] text-xs text-white/55">
-                  {hasInteracted ? "Move your cursor over the scene · 3D parallax + live recolor" : "Tap a preset or swatch to start designing"}
+                  {hasInteracted ? "Live recolor on a real photograph · materials shown below" : "Tap a preset or swatch — colours apply to the real photo"}
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <button

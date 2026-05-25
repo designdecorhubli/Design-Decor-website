@@ -1,10 +1,10 @@
-import React from "react";
-import { WARDROBE_SWATCHES, lookupHex } from "../data/designOptions";
+import React, { useMemo } from "react";
+import { WARDROBE_SWATCHES, lookupHex, lookupName } from "../data/designOptions";
 
-/**
- * Modern isometric 3D-style bedroom wardrobe mockup.
- * Axonometric perspective with side walls, depth, lighting and floor reflection.
- */
+// Real photographic base of a modern open wardrobe with white drawers + mirrors.
+const BASE_URL =
+  "https://images.pexels.com/photos/7535012/pexels-photo-7535012.jpeg?w=1600&h=960&fit=crop&auto=compress&cs=tinysrgb";
+
 const WardrobeMockup = ({ config, className = "" }) => {
   const laminate = lookupHex(WARDROBE_SWATCHES.laminate, config.laminate, "#7B5F4A");
   const wood = lookupHex(WARDROBE_SWATCHES.wood, config.wood, "#C9A57A");
@@ -14,303 +14,176 @@ const WardrobeMockup = ({ config, className = "" }) => {
   const isSliding = config.doorStyle === "sliding";
   const isRecessed = config.handle === "recessed";
 
-  const cd = (h, p) => shade(h, -p);
-  const cl = (h, p) => shade(h, p);
+  const lamMix = useMemo(() => pickBlend(laminate), [laminate]);
+  const wallMix = useMemo(() => pickBlend(wall), [wall]);
 
   return (
-    <svg
-      viewBox="0 0 1200 760"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-      style={{ display: "block", width: "100%", height: "auto" }}
+    <div
+      className={`relative w-full select-none ${className}`}
       data-testid="wardrobe-svg-mockup"
+      style={{ aspectRatio: "1200 / 720" }}
     >
-      <defs>
-        {/* Wall */}
-        <radialGradient id="wAmbient" cx="50%" cy="0%" r="100%">
-          <stop offset="0%" stopColor={cl(wall, 16)} />
-          <stop offset="60%" stopColor={wall} />
-          <stop offset="100%" stopColor={cd(wall, 22)} />
-        </radialGradient>
-        <linearGradient id="wSideWall" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor={cd(wall, 30)} />
-          <stop offset="100%" stopColor={cd(wall, 14)} />
-        </linearGradient>
+      <img
+        src={BASE_URL}
+        alt="Bedroom wardrobe base photograph"
+        className="absolute inset-0 h-full w-full object-cover"
+        draggable={false}
+        loading="eager"
+      />
 
-        {/* Laminate (door face) */}
-        <linearGradient id="wLamFace" x1="0" y1="0" x2="0.15" y2="1">
-          <stop offset="0%" stopColor={cl(laminate, 18)} />
-          <stop offset="50%" stopColor={laminate} />
-          <stop offset="100%" stopColor={cd(laminate, 20)} />
-        </linearGradient>
-        {/* Laminate side (depth) */}
-        <linearGradient id="wLamSide" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor={cd(laminate, 38)} />
-          <stop offset="100%" stopColor={cd(laminate, 20)} />
-        </linearGradient>
-        {/* Laminate top */}
-        <linearGradient id="wLamTop" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor={cl(laminate, 20)} />
-          <stop offset="100%" stopColor={cd(laminate, 4)} />
-        </linearGradient>
+      <svg
+        viewBox="0 0 1200 720"
+        xmlns="http://www.w3.org/2000/svg"
+        preserveAspectRatio="xMidYMid slice"
+        className="absolute inset-0 h-full w-full"
+        style={{ pointerEvents: "none" }}
+      >
+        <defs>
+          <linearGradient id="wHandleGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor={shade(handle, 30)} />
+            <stop offset="100%" stopColor={shade(handle, -10)} />
+          </linearGradient>
+          <filter id="wSoftEdge"><feGaussianBlur stdDeviation="2.5" /></filter>
+        </defs>
 
-        {/* Wood floor */}
-        <linearGradient id="wFloor" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor={cl(wood, 8)} />
-          <stop offset="60%" stopColor={cd(wood, 12)} />
-          <stop offset="100%" stopColor={cd(wood, 36)} />
-        </linearGradient>
-        <linearGradient id="wFloorSheen" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="rgba(255,255,255,0.08)" />
-          <stop offset="100%" stopColor="rgba(255,255,255,0)" />
-        </linearGradient>
+        {/* WALL — back wall behind wardrobe (left grey area + far right). */}
+        <g style={{ mixBlendMode: wallMix.mode, opacity: wallMix.opacity * 0.7 }}>
+          <polygon points="0,0 1200,0 1200,560 0,560" fill={wall} filter="url(#wSoftEdge)" />
+        </g>
 
-        {/* Door shine */}
-        <linearGradient id="wShine" x1="0" y1="0" x2="0.25" y2="1">
-          <stop offset="0%" stopColor="rgba(255,255,255,0.30)" />
-          <stop offset="40%" stopColor="rgba(255,255,255,0.06)" />
-          <stop offset="100%" stopColor="rgba(255,255,255,0)" />
-        </linearGradient>
+        {/* WOOD FLOOR — large floor area at the bottom right side of photo */}
+        <g style={{ mixBlendMode: "multiply", opacity: 0.55 }}>
+          <polygon points="0,560 1200,560 1200,720 0,720" fill={wood} filter="url(#wSoftEdge)" />
+        </g>
 
-        {/* Brass */}
-        <linearGradient id="wBrass" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor={cl(handle, 22)} />
-          <stop offset="50%" stopColor={handle} />
-          <stop offset="100%" stopColor={cd(handle, 22)} />
-        </linearGradient>
+        {/* LAMINATE — drawer fronts in the middle and side drawer cabinet */}
+        <g
+          style={{ mixBlendMode: lamMix.mode, opacity: lamMix.opacity }}
+          data-testid={isSliding ? "wardrobe-door-sliding" : "wardrobe-door-hinged"}
+        >
+          {/* Central drawer column */}
+          <polygon points="500,470 720,470 720,640 500,640" fill={laminate} filter="url(#wSoftEdge)" />
+          {/* Right side narrow drawer */}
+          <polygon points="900,490 1040,490 1040,640 900,640" fill={laminate} filter="url(#wSoftEdge)" />
+          {/* Left side drawer with glass front */}
+          <polygon points="190,490 470,490 470,640 190,640" fill={laminate} filter="url(#wSoftEdge)" />
+        </g>
 
-        {/* Window light cone */}
-        <linearGradient id="wLight" x1="0" y1="0" x2="0.4" y2="1">
-          <stop offset="0%" stopColor="rgba(255,235,190,0.18)" />
-          <stop offset="100%" stopColor="rgba(255,235,190,0)" />
-        </linearGradient>
+        {/* Wardrobe "cabinet" group identifier */}
+        <g data-testid="wardrobe-cabinet" />
 
-        {/* Lamp glow */}
-        <radialGradient id="wLampGlow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="rgba(255,220,160,0.55)" />
-          <stop offset="100%" stopColor="rgba(255,220,160,0)" />
-        </radialGradient>
-
-        {/* Shadow */}
-        <filter id="wShadow" x="-20%" y="-20%" width="140%" height="140%">
-          <feGaussianBlur in="SourceAlpha" stdDeviation="10" />
-          <feOffset dx="0" dy="14" />
-          <feComponentTransfer><feFuncA type="linear" slope="0.55" /></feComponentTransfer>
-          <feMerge>
-            <feMergeNode />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
-        <filter id="wBlur"><feGaussianBlur stdDeviation="14" /></filter>
-
-        {/* Vignette */}
-        <radialGradient id="wVignette" cx="50%" cy="50%" r="70%">
-          <stop offset="60%" stopColor="rgba(0,0,0,0)" />
-          <stop offset="100%" stopColor="rgba(0,0,0,0.45)" />
-        </radialGradient>
-      </defs>
-
-      {/* ROOM SHELL — axonometric */}
-      <polygon points="120,40 1080,40 1080,540 120,540" fill="url(#wAmbient)" />
-      <polygon points="0,0 120,40 120,640 0,720" fill="url(#wSideWall)" />
-      <polygon points="1200,0 1080,40 1080,640 1200,720" fill="url(#wSideWall)" transform="scale(-1,1) translate(-1200,0)" />
-      {/* Floor */}
-      <polygon points="0,720 1200,720 1080,540 120,540" fill="url(#wFloor)" />
-      <polygon points="0,720 1200,720 1080,540 120,540" fill="url(#wFloorSheen)" />
-      {/* Floor planks perspective */}
-      {[140, 280, 420, 560, 700, 840, 980, 1080].map((x) => (
-        <line
-          key={`fp-${x}`}
-          x1={x}
-          y1="720"
-          x2={120 + (x / 1200) * 960}
-          y2="540"
-          stroke={cd(wood, 36)}
-          strokeOpacity="0.35"
-          strokeWidth="1"
-        />
-      ))}
-
-      {/* WINDOW (left) with light cone */}
-      <g>
-        <rect x="170" y="100" width="200" height="220" fill="#0e0d0b" />
-        <rect x="184" y="116" width="172" height="188" fill="#d2c8b1" opacity="0.7" />
-        <line x1="270" y1="116" x2="270" y2="304" stroke="#0e0d0b" strokeWidth="3" />
-        <line x1="184" y1="210" x2="356" y2="210" stroke="#0e0d0b" strokeWidth="3" />
-        {/* light cone falling onto wardrobe and floor */}
-        <polygon points="184,304 356,304 1080,640 240,640" fill="url(#wLight)" opacity="0.7" />
-      </g>
-
-      {/* Wall art behind bed */}
-      <g opacity="0.95">
-        <rect x="200" y="380" width="160" height="120" fill={cd(wall, 35)} />
-        <rect x="210" y="390" width="140" height="100" fill={cd(laminate, 12)} />
-      </g>
-
-      {/* BED (partial, foreground left) */}
-      <g filter="url(#wShadow)">
-        {/* Bed base */}
-        <rect x="100" y="560" width="320" height="100" fill={cd(wood, 18)} />
-        {/* Bed side (depth) */}
-        <polygon points="420,560 460,540 460,640 420,660" fill={cd(wood, 28)} />
-        {/* Mattress */}
-        <rect x="100" y="510" width="320" height="60" fill={cl(wall, 22)} />
-        <polygon points="420,510 460,490 460,540 420,560" fill={cl(wall, 8)} />
-        {/* Pillow 1 */}
-        <rect x="120" y="475" width="120" height="50" rx="8" fill={cl(wall, 30)} />
-        <rect x="120" y="475" width="120" height="6" rx="8" fill={cl(wall, 40)} />
-        {/* Pillow 2 */}
-        <rect x="260" y="475" width="120" height="50" rx="8" fill={cl(wall, 30)} />
-        <rect x="260" y="475" width="120" height="6" rx="8" fill={cl(wall, 40)} />
-        {/* Throw blanket */}
-        <polygon points="100,605 420,605 420,640 100,640" fill={cd(laminate, 14)} opacity="0.85" />
-      </g>
-
-      {/* WARDROBE — full height with isometric depth */}
-      <g data-testid="wardrobe-cabinet" filter="url(#wShadow)">
-        {/* Top surface (axonometric) */}
-        <polygon points="440,90 1080,90 1100,108 460,108" fill="url(#wLamTop)" />
-        {/* Right side panel (depth) */}
-        <polygon points="1080,90 1100,108 1100,608 1080,610" fill="url(#wLamSide)" />
-        {/* Bottom plinth */}
-        <rect x="440" y="600" width="640" height="10" fill={cd(laminate, 45)} />
-        <polygon points="1080,600 1100,608 1100,618 1080,610" fill={cd(laminate, 55)} />
-
-        {/* CARCASS BACKDROP behind doors (in case of glass transparency) */}
-        <rect x="440" y="108" width="640" height="492" fill={cd(laminate, 35)} />
-
-        {isSliding ? (
-          /* SLIDING — 3 panels with light overlap and lateral tracks */
-          <g data-testid="wardrobe-door-sliding">
-            {/* upper track */}
-            <rect x="440" y="108" width="640" height="6" fill={cd(laminate, 52)} />
-            {/* lower track */}
-            <rect x="440" y="592" width="640" height="6" fill={cd(laminate, 52)} />
-            {/* Door panels with subtle Z-offset (visualized via shadow strip between them) */}
-            {[
-              { x: 445, w: 220, layer: "back" },
-              { x: 670, w: 220, layer: "front" },
-              { x: 855, w: 220, layer: "back" },
-            ].map((p) => (
-              <g key={`sd-${p.x}`}>
-                {/* Subtle gap shadow on left of front-layer doors */}
-                {p.layer === "front" && (
-                  <rect x={p.x - 6} y="118" width="6" height="470" fill="rgba(0,0,0,0.55)" filter="url(#wBlur)" />
-                )}
-                <rect x={p.x} y="118" width={p.w} height="470" fill="url(#wLamFace)" />
-                {/* Glass top panel */}
-                {glass !== "transparent" && (
-                  <g>
-                    <rect x={p.x + 10} y="130" width={p.w - 20} height="170" fill={glass} />
-                    {/* glass highlight stripe */}
-                    <rect x={p.x + 10} y="130" width={p.w - 20} height="170" fill="url(#wShine)" opacity="0.45" />
-                  </g>
-                )}
-                {/* Vertical glossy highlight */}
-                <rect x={p.x} y="118" width={p.w} height="470" fill="url(#wShine)" opacity={0.4} />
-                {/* Inner frame line */}
-                <rect
-                  x={p.x + 12}
-                  y="130"
-                  width={p.w - 24}
-                  height="446"
-                  fill="none"
-                  stroke={cd(laminate, 50)}
-                  strokeOpacity="0.6"
-                  strokeWidth="1"
-                />
-                {/* Handle */}
-                {!isRecessed ? (
-                  <rect x={p.x + p.w - 24} y="300" width="6" height="80" rx="2" fill="url(#wBrass)" />
-                ) : (
-                  <rect x={p.x + p.w - 18} y="280" width="2" height="120" fill={cd(laminate, 60)} />
-                )}
-              </g>
-            ))}
-          </g>
-        ) : (
-          /* HINGED — 4 doors with brass long handles */
-          <g data-testid="wardrobe-door-hinged">
-            {[
-              { x: 450, w: 152 },
-              { x: 612, w: 152 },
-              { x: 774, w: 152 },
-              { x: 924, w: 146 },
-            ].map((p, i) => (
-              <g key={`hd-${p.x}`}>
-                <rect x={p.x} y="118" width={p.w} height="478" fill="url(#wLamFace)" />
-                {/* Glass top */}
-                {glass !== "transparent" && (
-                  <g>
-                    <rect x={p.x + 10} y="134" width={p.w - 20} height="180" fill={glass} />
-                    <rect x={p.x + 10} y="134" width={p.w - 20} height="180" fill="url(#wShine)" opacity="0.45" />
-                  </g>
-                )}
-                {/* Shine */}
-                <rect x={p.x} y="118" width={p.w} height="478" fill="url(#wShine)" opacity="0.38" />
-                {/* Frame line */}
-                <rect
-                  x={p.x + 8}
-                  y="128"
-                  width={p.w - 16}
-                  height="458"
-                  fill="none"
-                  stroke={cd(laminate, 50)}
-                  strokeOpacity="0.6"
-                  strokeWidth="1"
-                />
-                {/* Long brass handle on opening edge */}
-                {!isRecessed && (
-                  <rect
-                    x={p.x + (i % 2 === 0 ? p.w - 16 : 10)}
-                    y="290"
-                    width="6"
-                    height="120"
-                    rx="2"
-                    fill="url(#wBrass)"
-                  />
-                )}
-                {/* Subtle inset shadow at hinge line */}
-                <rect
-                  x={p.x + (i % 2 === 0 ? 0 : p.w - 1)}
-                  y="118"
-                  width="1"
-                  height="478"
-                  fill="rgba(0,0,0,0.45)"
-                />
-              </g>
-            ))}
+        {/* GLASS — mirror panel region (between drawer columns) */}
+        {glass !== "transparent" && (
+          <g style={{ mixBlendMode: "multiply", opacity: 0.6 }}>
+            <polygon points="720,180 900,180 900,640 720,640" fill={glass} filter="url(#wSoftEdge)" />
           </g>
         )}
 
-        {/* Vertical light beam from window onto wardrobe */}
-        <rect x="440" y="118" width="280" height="470" fill="url(#wLight)" opacity="0.55" pointerEvents="none" />
-      </g>
+        {/* DOOR STYLE indication — vertical divider lines distinguish sliding vs hinged */}
+        <g style={{ mixBlendMode: "normal", opacity: 0.55 }}>
+          {isSliding ? (
+            // sliding = two long vertical seams suggesting overlap
+            <>
+              <line x1="720" y1="180" x2="720" y2="640" stroke={shade(laminate, -50)} strokeWidth="3" />
+              <line x1="900" y1="180" x2="900" y2="640" stroke={shade(laminate, -50)} strokeWidth="3" />
+            </>
+          ) : (
+            // hinged = inset frame outline on each drawer block
+            <>
+              <rect x="510" y="478" width="200" height="154" fill="none" stroke={shade(laminate, -55)} strokeWidth="1.5" />
+              <rect x="200" y="498" width="260" height="134" fill="none" stroke={shade(laminate, -55)} strokeWidth="1.5" />
+              <rect x="908" y="498" width="124" height="134" fill="none" stroke={shade(laminate, -55)} strokeWidth="1.5" />
+            </>
+          )}
+        </g>
 
-      {/* Floor contact shadow under wardrobe */}
-      <ellipse cx="770" cy="624" rx="370" ry="11" fill="black" opacity="0.55" filter="url(#wBlur)" />
+        {/* HANDLES — brass strips over the laminate drawers */}
+        {!isRecessed && (
+          <g>
+            {[540, 600, 660, 220, 290, 360, 920, 980].map((x, i) => {
+              const y = i < 3 ? 510 : i < 6 ? 530 : 540;
+              const w = i < 3 ? 90 : i < 6 ? 80 : 60;
+              return (
+                <rect
+                  key={`h-${x}-${i}`}
+                  x={x}
+                  y={y}
+                  width={w}
+                  height="4"
+                  rx="1"
+                  fill="url(#wHandleGrad)"
+                  opacity="0.9"
+                />
+              );
+            })}
+          </g>
+        )}
 
-      {/* FLOOR LAMP with glow */}
-      <g>
-        <line x1="1130" y1="220" x2="1130" y2="640" stroke="#1f1a16" strokeWidth="3" />
-        <polygon points="1095,220 1165,220 1150,160 1110,160" fill="url(#wBrass)" />
-        <ellipse cx="1130" cy="640" rx="22" ry="6" fill={cd(wood, 28)} />
-        <ellipse cx="1130" cy="186" r="64" rx="80" ry="80" fill="url(#wLampGlow)" opacity="0.7" />
-      </g>
+        {/* Vignette */}
+        <radialGradient id="wVig" cx="50%" cy="50%" r="75%">
+          <stop offset="65%" stopColor="rgba(0,0,0,0)" />
+          <stop offset="100%" stopColor="rgba(0,0,0,0.35)" />
+        </radialGradient>
+        <rect x="0" y="0" width="1200" height="720" fill="url(#wVig)" />
+      </svg>
 
-      {/* Plant on floor */}
-      <g>
-        <rect x="1030" y="600" width="42" height="48" rx="4" fill={cd(wall, 18)} />
-        <ellipse cx="1051" cy="600" rx="40" ry="14" fill="#3a4a32" />
-        <ellipse cx="1040" cy="592" rx="14" ry="8" fill="#4c5e40" />
-        <ellipse cx="1062" cy="594" rx="14" ry="8" fill="#3e503a" />
-      </g>
+      {/* Floating drop shadow */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-6 -bottom-6 h-12 blur-2xl"
+        style={{ background: "radial-gradient(ellipse at center, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 70%)" }}
+      />
 
-      {/* Vignette */}
-      <rect x="0" y="0" width="1200" height="760" fill="url(#wVignette)" pointerEvents="none" />
-    </svg>
+      <MaterialChips
+        items={[
+          { label: "Laminate", value: lookupName(WARDROBE_SWATCHES.laminate, config.laminate), color: laminate },
+          { label: "Door", value: isSliding ? "Sliding" : "Hinged" },
+          { label: "Glass", value: lookupName(WARDROBE_SWATCHES.glass, config.glass), color: glass === "transparent" ? "#222" : glass },
+          { label: "Wood", value: lookupName(WARDROBE_SWATCHES.wood, config.wood), color: wood },
+        ]}
+      />
+    </div>
   );
 };
+
+const MaterialChips = ({ items }) => (
+  <div className="pointer-events-none absolute bottom-3 left-3 right-3 flex flex-wrap gap-1.5">
+    {items.map((it) => (
+      <div
+        key={it.label}
+        className="flex items-center gap-2 bg-black/55 px-2 py-1 text-[9px] uppercase tracking-[0.18em] text-white/90 backdrop-blur"
+      >
+        {it.color && (
+          <span
+            aria-hidden
+            className="inline-block h-3 w-3 ring-1 ring-white/30"
+            style={{ backgroundColor: it.color }}
+          />
+        )}
+        <span className="text-white/55">{it.label}</span>
+        <span className="text-white">{it.value}</span>
+      </div>
+    ))}
+  </div>
+);
+
+function pickBlend(hex) {
+  const lum = relLuminance(hex);
+  if (lum > 0.78) return { mode: "multiply", opacity: 0.55 };
+  if (lum > 0.55) return { mode: "multiply", opacity: 0.75 };
+  if (lum > 0.3) return { mode: "multiply", opacity: 0.88 };
+  return { mode: "multiply", opacity: 0.94 };
+}
+
+function relLuminance(hex) {
+  if (!hex || !hex.startsWith("#")) return 0.5;
+  let h = hex.replace("#", "");
+  if (h.length === 3) h = h.split("").map((c) => c + c).join("");
+  const r = parseInt(h.slice(0, 2), 16) / 255;
+  const g = parseInt(h.slice(2, 4), 16) / 255;
+  const b = parseInt(h.slice(4, 6), 16) / 255;
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
 
 function shade(hex, percent) {
   if (!hex || !hex.startsWith("#")) return hex;
