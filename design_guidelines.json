@@ -1,0 +1,148 @@
+{
+  "theme": "hybrid_luxe",
+  "archetype": "5_Luxury_and_1_Organic_Earthy",
+  "tone": "Astronomically refined, tactical materiality, architectural precision.",
+  "colors": {
+    "background_dark": "#0A0A0A",
+    "background_dark_secondary": "#1A1512",
+    "background_light": "#F7F5F0",
+    "background_light_secondary": "#EAE6DF",
+    "surface_panel_dark": "#2A2624",
+    "surface_panel_light": "#FFFFFF",
+    "text_primary_dark": "#F7F5F0",
+    "text_secondary_dark": "#A39E98",
+    "text_primary_light": "#0A0A0A",
+    "text_secondary_light": "#5C5855",
+    "accent_brass": "#B8996F",
+    "accent_terracotta": "#C48E75",
+    "border_dark": "rgba(247, 245, 240, 0.1)",
+    "border_light": "rgba(10, 10, 10, 0.1)"
+  },
+  "typography": {
+    "headings": {
+      "font_family": "Cormorant Garamond, serif",
+      "style": "Elegant, tight tracking for large text, architectural feel.",
+      "sizes": {
+        "h1": "text-4xl sm:text-5xl lg:text-6xl tracking-tighter font-light",
+        "h2": "text-2xl sm:text-3xl lg:text-4xl tracking-tight font-light",
+        "h3": "text-xl sm:text-2xl font-medium"
+      }
+    },
+    "body": {
+      "font_family": "Outfit, sans-serif",
+      "style": "Clean, highly legible geometric sans.",
+      "sizes": {
+        "base": "text-base leading-relaxed",
+        "sm": "text-sm leading-relaxed",
+        "xs": "text-xs uppercase tracking-[0.2em]"
+      }
+    }
+  },
+  "spacing_and_layout": {
+    "philosophy": "Generous Spacing, Optical Alignment, Grid Borders for configurator.",
+    "section_padding": "py-20 md:py-32",
+    "container_padding": "px-6 md:px-12",
+    "border_radius": "rounded-none",
+    "grid_bento": "grid grid-cols-1 md:grid-cols-12 gap-8"
+  },
+  "interactive_configurator_details": {
+    "philosophy": "Tesla/Apple Configurator UI pattern. Dark canvas, floating tactile controls, single accent color. The object (SVG) is the hero.",
+    "kitchen": {
+      "title": "Modular Kitchen Designer",
+      "options": ["Cabinet colors", "Countertop finishes", "Backsplash colors", "Wall paint colors", "Handle finish", "Wood textures", "Matte/Gloss"],
+      "presets": ["Modern White Luxury", "Walnut Contemporary", "Matte Grey Premium", "Beige Minimal", "Dark Luxury", "Scandinavian Light"],
+      "cta": "Design My Kitchen"
+    },
+    "wardrobe": {
+      "title": "Bedroom Wardrobe Designer",
+      "options": ["Laminate finish", "Sliding/Hinged door style", "Glass finish", "Wood texture", "Handle finish", "Wall color"],
+      "presets": ["Modern Walnut", "White Oak", "Matte Black Premium", "Beige Luxury", "Grey Contemporary"],
+      "cta": "Design My Wardrobe"
+    },
+    "swatch_hex_references": {
+      "carrara_white": "#F3F3F3",
+      "walnut_crema": "#7B5F4A",
+      "matte_charcoal": "#3A3A3A",
+      "beige_minimal": "#DDCFC2",
+      "dark_espresso": "#3E2C22",
+      "brushed_brass": "#B8996F",
+      "matte_black": "#111111",
+      "glass_tinted": "rgba(20, 20, 20, 0.7)"
+    },
+    "features": ["Compare Before vs After toggle", "Save preferred design", "Submit design to Design Decor", "Lead capture modal (Name, Phone, Project Type, Budget, WhatsApp CTA)"]
+  },
+  "components": {
+    "header": {
+      "style": "Glassmorphism. backdrop-blur-xl bg-background_dark/60 in dark sections.",
+      "elements": ["Brand Logo", "Navigation Links", "Primary CTA (WhatsApp)"]
+    },
+    "hero": {
+      "background": "dark_luxury_bg image with bg-black/40 overlay. Needs to set the astronomical premium tone.",
+      "layout": "Bottom-left aligned text block or centered bento block, avoiding standard patterns."
+    },
+    "interactive_space_section": {
+      "background": "bg-background_dark. The STAR of the page. High-end dark mode environment.",
+      "layout": "Split pane or layered bento. Configurator SVG taking 70% width, controls side panel taking 30%."
+    },
+    "services": {
+      "background": "bg-background_light (Warm Minimal shift).",
+      "layout": "Grid borders pattern (Technical look) exposing the skeleton. 1px borders."
+    },
+    "portfolio": {
+      "background": "bg-background_dark_secondary.",
+      "layout": "Asymmetrical Tetris grid, massive gaps (gap-12)."
+    },
+    "process": {
+      "background": "bg-background_light_secondary.",
+      "layout": "Editorial ribbon or vertical timeline with generous spacing."
+    },
+    "testimonials": {
+      "layout": "Minimalist typography, large quotation marks, no traditional cards."
+    },
+    "faq": {
+      "components": "Shadcn Accordion, customized with 1px bottom borders, no background."
+    },
+    "contact": {
+      "cta": "Massive typography 'Let's Talk' at text-[8vw]. WhatsApp Quick Connect."
+    },
+    "lead_capture_modal": {
+      "components": "Shadcn Dialog + Form.",
+      "fields": ["Name", "Phone", "Project Type", "Budget Range"],
+      "cta": "Submit & Connect via WhatsApp (+919739050448)"
+    }
+  },
+  "image_urls": {
+    "hero": [
+      { "url": "https://images.unsplash.com/photo-1640357897497-599b4fc84f51", "category": "hero_bg", "description": "Black and white luxury living room" },
+      { "url": "https://static.prod-images.emergentagent.com/jobs/e7d7ff4e-8318-481b-a275-cf0dc6d39d3b/images/8f759ea266ca85d6640fe0b43d5226873a7f43c7e1c7c17ad1bc121a7a14e957.png", "category": "hero_texture", "description": "Dark luxury texture" }
+    ],
+    "portfolio_kitchen": [
+      { "url": "https://images.pexels.com/photos/13722854/pexels-photo-13722854.jpeg", "category": "kitchen", "description": "Sleek modern kitchen interior" },
+      { "url": "https://images.pexels.com/photos/7148841/pexels-photo-7148841.jpeg", "category": "kitchen", "description": "Spacious elegant kitchen" }
+    ],
+    "portfolio_wardrobe": [
+      { "url": "https://images.pexels.com/photos/7535012/pexels-photo-7535012.jpeg", "category": "wardrobe", "description": "Built in wardrobe" },
+      { "url": "https://images.unsplash.com/photo-1779230912036-d3fe2e748e99", "category": "wardrobe", "description": "Modern bedroom open closet" }
+    ],
+    "textures": [
+      { "url": "https://static.prod-images.emergentagent.com/jobs/e7d7ff4e-8318-481b-a275-cf0dc6d39d3b/images/20cb9a4745a8d3048d0eeff4b0e075f379cfdffcd28d7d23f019a06d5165d132.png", "category": "warm_minimal", "description": "Warm minimal texture" }
+    ]
+  },
+  "motion_and_interactions": {
+    "hover_states": "All interactive elements must explicitly set text color on hover. Use subtle lifts (-translate-y-1) for cards.",
+    "transitions": "Use specific properties: transition-all duration-300 ease-out.",
+    "configurator_updates": "Smooth fill color transitions on the SVG elements (transition: fill 0.4s ease-in-out)."
+  },
+  "accessibility": {
+    "contrast": "Ensure text over images has drop shadows or background overlays. Meet APCA contrast guidelines.",
+    "testing": "All interactive and key informational elements MUST include a data-testid attribute in kebab-case."
+  },
+  "instructions_to_main_agent": {
+    "1": "You MUST build a hybrid layout featuring Light and Dark modes corresponding to different sections. The Configurator MUST be in Dark Mode.",
+    "2": "The 'SVG-based illustrated mockups' require you to craft a detailed SVG layout of a kitchen and a wardrobe, using <g> tags with specific IDs to target fills dynamically via React state. This is critical.",
+    "3": "Implement a real-time 'Before/After' comparison feature. This can be a slider overlaying two SVGs or a toggle.",
+    "4": "The Lead Capture modal MUST be implemented using Shadcn UI Dialog and include a distinct WhatsApp CTA button with the provided number (+919739050448).",
+    "5": "Do NOT use the 'Inter' font. Use Cormorant Garamond for headings and Outfit for body text.",
+    "6": "Add data-testid to every button, form input, and swatch."
+  }
+}
