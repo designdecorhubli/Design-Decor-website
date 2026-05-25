@@ -66,6 +66,15 @@ Section order required:
 - ✅ FAQ accordion, Services bento grid, Portfolio asymmetric grid, Process timeline, Testimonials, Contact form
 - ✅ Warm-minimal × luxe-dark aesthetic with brass (#B8996F) accent throughout
 
+### Iteration 4 (2026-05-25) — Photo-realistic preset gallery
+- ✅ **Rebuilt the configurator on a "preset = real photograph" model**, scrapping the unreliable polygon overlay approach (which painted blobs over arbitrary photo regions).
+- Each of the 6 kitchen presets and 5 wardrobe presets now has its own verified-good Unsplash/Pexels photograph (e.g. Modern White Luxury → Pexels 2724749, Walnut Contemporary → Unsplash 1556910103, Matte Grey Premium → Pexels 3214064, Beige Minimal → Unsplash 1565538810643, Dark Luxury → Pexels 2089696, Scandinavian Light → Unsplash 1556910096; wardrobes use Unsplash 1558997519 + Pexels 7535012 + Pexels 271624 with CSS-filter variation across presets).
+- Clicking a preset smoothly crossfades between real photographs.
+- Per-preset CSS `filter` adds tonal differentiation (saturate / brightness / contrast / sepia).
+- Individual swatch changes now update a **prominent Material Spec Sheet** overlay on the photo (7 chips for kitchen, 6 for wardrobe) — Cabinet, Countertop, Backsplash, Wall, Handle, Wood, Finish each with a color square + named material.
+- The displayed photo is "sticky" — once you pick a preset, fine-tuning individual swatches won't snap to a different photo. The user explicitly fine-tunes a starting style.
+- `KitchenMockup` / `WardrobeMockup` now accept an `activePresetId` prop. The Before/After compare passes preset IDs for both baseline & current.
+
 ### Iteration 3 (2026-05-25)
 - ✅ Replaced **portfolio photos** with practical Indian apartment imagery (compact 2BHK kitchen, family living room, modest bedroom, 1BHK studio, 3BHK apartment) — Pexels 6585627 / 1599791 / 6480198 / 271624 / 6585766. Section copy updated to *"Real homes, practical craft."*
 - ✅ **Photo-realistic configurator** — replaced illustrated SVG with photo + SVG-overlay system:

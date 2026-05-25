@@ -54,6 +54,9 @@ export const KITCHEN_PRESETS = [
   {
     id: "modern-white-luxury",
     name: "Modern White Luxury",
+    photo:
+      "https://images.pexels.com/photos/2724749/pexels-photo-2724749.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    filter: "saturate(1.02) brightness(1.02)",
     config: {
       cabinet: "carrara-white",
       countertop: "carrara",
@@ -67,6 +70,9 @@ export const KITCHEN_PRESETS = [
   {
     id: "walnut-contemporary",
     name: "Walnut Contemporary",
+    photo:
+      "https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=1400&auto=format&fit=crop&q=80",
+    filter: "saturate(1.05) brightness(1.0)",
     config: {
       cabinet: "walnut-crema",
       countertop: "calacatta",
@@ -80,6 +86,9 @@ export const KITCHEN_PRESETS = [
   {
     id: "matte-grey-premium",
     name: "Matte Grey Premium",
+    photo:
+      "https://images.pexels.com/photos/3214064/pexels-photo-3214064.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    filter: "saturate(0.92) brightness(0.96)",
     config: {
       cabinet: "matte-charcoal",
       countertop: "quartz-grey",
@@ -93,6 +102,9 @@ export const KITCHEN_PRESETS = [
   {
     id: "beige-minimal",
     name: "Beige Minimal",
+    photo:
+      "https://images.unsplash.com/photo-1565538810643-b5bdb714032a?w=1400&auto=format&fit=crop&q=80",
+    filter: "sepia(0.08) saturate(1.05) brightness(1.02)",
     config: {
       cabinet: "ivory-cream",
       countertop: "terrazzo",
@@ -106,6 +118,9 @@ export const KITCHEN_PRESETS = [
   {
     id: "dark-luxury",
     name: "Dark Luxury",
+    photo:
+      "https://images.pexels.com/photos/2089696/pexels-photo-2089696.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    filter: "saturate(1.08) brightness(0.95) contrast(1.04)",
     config: {
       cabinet: "espresso",
       countertop: "black-granite",
@@ -119,6 +134,9 @@ export const KITCHEN_PRESETS = [
   {
     id: "scandinavian-light",
     name: "Scandinavian Light",
+    photo:
+      "https://images.unsplash.com/photo-1556910096-6f5e72db6803?w=1400&auto=format&fit=crop&q=80",
+    filter: "saturate(1.0) brightness(1.04)",
     config: {
       cabinet: "carrara-white",
       countertop: "carrara",
@@ -175,6 +193,9 @@ export const WARDROBE_PRESETS = [
   {
     id: "modern-walnut",
     name: "Modern Walnut",
+    photo:
+      "https://images.unsplash.com/photo-1558997519-83ea9252edf8?w=1400&auto=format&fit=crop&q=80",
+    filter: "saturate(1.05) brightness(0.98)",
     config: {
       laminate: "walnut",
       doorStyle: "sliding",
@@ -187,6 +208,9 @@ export const WARDROBE_PRESETS = [
   {
     id: "white-oak",
     name: "White Oak",
+    photo:
+      "https://images.pexels.com/photos/7535012/pexels-photo-7535012.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    filter: "saturate(1.0) brightness(1.04)",
     config: {
       laminate: "white-oak",
       doorStyle: "hinged",
@@ -199,6 +223,9 @@ export const WARDROBE_PRESETS = [
   {
     id: "matte-black-premium",
     name: "Matte Black Premium",
+    photo:
+      "https://images.pexels.com/photos/271624/pexels-photo-271624.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    filter: "brightness(0.7) contrast(1.18) saturate(0.85)",
     config: {
       laminate: "matte-black",
       doorStyle: "sliding",
@@ -211,6 +238,9 @@ export const WARDROBE_PRESETS = [
   {
     id: "beige-luxury",
     name: "Beige Luxury",
+    photo:
+      "https://images.pexels.com/photos/7535012/pexels-photo-7535012.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    filter: "sepia(0.35) saturate(1.1) brightness(1.02)",
     config: {
       laminate: "beige-luxury",
       doorStyle: "hinged",
@@ -223,6 +253,9 @@ export const WARDROBE_PRESETS = [
   {
     id: "grey-contemporary",
     name: "Grey Contemporary",
+    photo:
+      "https://images.pexels.com/photos/271624/pexels-photo-271624.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    filter: "saturate(0.85) brightness(1.0) contrast(1.05)",
     config: {
       laminate: "grey",
       doorStyle: "sliding",

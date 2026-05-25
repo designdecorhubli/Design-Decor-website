@@ -83,6 +83,8 @@ const Configurator = () => {
   const [activeTab, setActiveTab] = useState("kitchen");
   const [kitchen, setKitchen] = useState(INITIAL_KITCHEN);
   const [wardrobe, setWardrobe] = useState(INITIAL_WARDROBE);
+  const [lastKitchenPresetId, setLastKitchenPresetId] = useState(KITCHEN_PRESETS[0].id);
+  const [lastWardrobePresetId, setLastWardrobePresetId] = useState(WARDROBE_PRESETS[0].id);
   const [savedDesigns, setSavedDesigns] = useState([]);
   const [showCompare, setShowCompare] = useState(false);
   const [comparePos, setComparePos] = useState(50);
@@ -139,16 +141,32 @@ const Configurator = () => {
   };
 
   const applyPreset = (preset) => {
-    if (isKitchen) setKitchen(preset.config);
-    else setWardrobe(preset.config);
+    if (isKitchen) {
+      setKitchen(preset.config);
+      setLastKitchenPresetId(preset.id);
+    } else {
+      setWardrobe(preset.config);
+      setLastWardrobePresetId(preset.id);
+    }
     setHasInteracted(true);
     setChangeCount((n) => n + 1);
   };
 
-  const activePresetId = useMemo(() => {
+  // Photo to display: stays on the LAST clicked preset (the user is "fine tuning"
+  // a starting style — we don't snap to a different photo when an individual
+  // swatch is changed). If the live config still matches one of the presets,
+  // we use that match as the source-of-truth.
+  const matchedPresetId = useMemo(() => {
     const list = isKitchen ? KITCHEN_PRESETS : WARDROBE_PRESETS;
     return list.find((p) => JSON.stringify(p.config) === JSON.stringify(currentConfig))?.id || null;
   }, [isKitchen, currentConfig]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const displayedPresetId = isKitchen
+    ? (matchedPresetId || lastKitchenPresetId)
+    : (matchedPresetId || lastWardrobePresetId);
+
+  // Used for "activePresetId" highlighting in the side panel + save label
+  const activePresetId = matchedPresetId;
 
   const saveDesign = async () => {
     const design = {
@@ -278,24 +296,24 @@ const Configurator = () => {
                     onMove={setComparePos}
                     beforeChild={
                       isKitchen ? (
-                        <KitchenMockup config={baselineConfig} />
+                        <KitchenMockup config={baselineConfig} activePresetId={KITCHEN_PRESETS[0].id} />
                       ) : (
-                        <WardrobeMockup config={baselineConfig} />
+                        <WardrobeMockup config={baselineConfig} activePresetId={WARDROBE_PRESETS[0].id} />
                       )
                     }
                     afterChild={
                       isKitchen ? (
-                        <KitchenMockup config={kitchen} />
+                        <KitchenMockup config={kitchen} activePresetId={displayedPresetId} />
                       ) : (
-                        <WardrobeMockup config={wardrobe} />
+                        <WardrobeMockup config={wardrobe} activePresetId={displayedPresetId} />
                       )
                     }
                   />
                 ) : (
                   isKitchen ? (
-                    <KitchenMockup config={kitchen} />
+                    <KitchenMockup config={kitchen} activePresetId={displayedPresetId} />
                   ) : (
-                    <WardrobeMockup config={wardrobe} />
+                    <WardrobeMockup config={wardrobe} activePresetId={displayedPresetId} />
                   )
                 )}
               </div>
