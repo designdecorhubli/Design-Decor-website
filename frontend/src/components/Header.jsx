@@ -45,7 +45,7 @@ const Header = () => {
             Design<span className="italic text-[#B8996F]">decor</span>
           </span>
           <span className="hidden text-[10px] uppercase tracking-[0.28em] text-white/45 sm:inline">
-            · Bengaluru
+            · Hubballi
           </span>
         </button>
 

@@ -84,8 +84,8 @@ const Contact = () => {
                 <MapPin size={18} strokeWidth={1.6} className="mt-1 text-[#B8996F]" />
                 <span>
                   Design Decor Studio<br />
-                  HSR Layout, Sector 2<br />
-                  Bengaluru 560102, India
+                  Vidyanagar, Gokul Road<br />
+                  Hubballi 580020, India
                 </span>
               </div>
             </div>
@@ -171,7 +171,7 @@ const Contact = () => {
       <footer className="border-t border-white/10 bg-[#0A0A0A]" data-testid="site-footer">
         <div className="mx-auto flex max-w-[1400px] flex-col items-start justify-between gap-3 px-6 py-6 text-[10px] uppercase tracking-[0.24em] text-white/45 md:flex-row md:items-center md:px-12">
           <span>© {new Date().getFullYear()} Design Decor Studio</span>
-          <span>Crafted in Bengaluru · India</span>
+          <span>Crafted in Hubballi · India</span>
         </div>
       </footer>
     </section>

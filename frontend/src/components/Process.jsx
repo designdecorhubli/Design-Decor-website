@@ -19,7 +19,7 @@ const STEPS = [
   {
     n: "04",
     title: "Manufacture",
-    body: "Everything is precision-built in our climate-controlled Bengaluru factory — never on-site improvisation.",
+    body: "Everything is precision-built in our climate-controlled Hubballi factory — never on-site improvisation.",
   },
   {
     n: "05",

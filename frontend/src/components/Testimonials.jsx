@@ -7,14 +7,14 @@ const ITEMS = [
     quote:
       "The configurator made us feel in control before we even met a designer. Our walnut kitchen looks exactly like the one we built on the homepage — only better in person.",
     name: "Ananya & Rohit Mehta",
-    place: "3BHK · Whitefield",
+    place: "3BHK · Gokul Road, Hubballi",
   },
   {
     id: "vikram",
     quote:
       "Design Decor delivered a four-bedroom home in 43 days, with not one snag at handover. Their factory-first approach is the real deal.",
     name: "Vikram Iyer",
-    place: "Villa · Sarjapur Road",
+    place: "Villa · Vidyagiri, Dharwad",
   },
   {
     id: "priya",

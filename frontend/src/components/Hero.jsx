@@ -45,7 +45,7 @@ const Hero = () => {
           <div className="md:col-span-8">
             <div className="flex items-center gap-3 text-[10px] uppercase tracking-[0.32em] text-[#B8996F]">
               <Sparkles size={14} strokeWidth={1.6} />
-              01 · Bengaluru's Premium Interior Studio
+              01 · Hubballi's Premium Interior Studio
             </div>
             <h1
               className="mt-6 font-[Cormorant_Garamond] text-5xl font-light leading-[0.96] tracking-tight text-[#F7F5F0] sm:text-6xl lg:text-[88px]"
@@ -97,7 +97,7 @@ const Hero = () => {
         <div className="mt-16 grid grid-cols-2 gap-6 border-t border-white/10 pt-8 sm:grid-cols-4">
           {[
             ["12+", "Years Crafting Homes"],
-            ["480+", "Bengaluru Residences"],
+            ["320+", "Karnataka Residences"],
             ["97%", "Repeat & Referral"],
             ["45 days", "Avg. Build Time"],
           ].map(([k, v]) => (

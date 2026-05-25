@@ -4,7 +4,7 @@ const ITEMS = [
   {
     id: "ivory-residence",
     title: "Ivory Residence",
-    place: "Indiranagar, Bengaluru",
+    place: "Vidyanagar, Hubballi",
     tag: "3BHK · Turnkey",
     img: "https://images.pexels.com/photos/7148841/pexels-photo-7148841.jpeg?auto=compress&cs=tinysrgb&w=1200",
     span: "md:col-span-7 md:row-span-2",
@@ -12,7 +12,7 @@ const ITEMS = [
   {
     id: "walnut-kitchen",
     title: "Walnut Galley Kitchen",
-    place: "Whitefield",
+    place: "Gokul Road, Hubballi",
     tag: "Modular Kitchen",
     img: "https://images.pexels.com/photos/13722854/pexels-photo-13722854.jpeg?auto=compress&cs=tinysrgb&w=1200",
     span: "md:col-span-5",
@@ -20,7 +20,7 @@ const ITEMS = [
   {
     id: "smoked-wardrobe",
     title: "Smoked Oak Wardrobe",
-    place: "Koramangala",
+    place: "Keshwapur, Hubballi",
     tag: "Bedroom · Wardrobe",
     img: "https://images.pexels.com/photos/7535012/pexels-photo-7535012.jpeg?auto=compress&cs=tinysrgb&w=1200",
     span: "md:col-span-5",
@@ -28,7 +28,7 @@ const ITEMS = [
   {
     id: "linen-apartment",
     title: "Linen Apartment",
-    place: "HSR Layout",
+    place: "Navanagar, Hubballi",
     tag: "2BHK · Renovation",
     img: "https://images.unsplash.com/photo-1779230912036-d3fe2e748e99?auto=format&fit=crop&w=1200&q=80",
     span: "md:col-span-6",
@@ -36,7 +36,7 @@ const ITEMS = [
   {
     id: "espresso-loft",
     title: "Espresso Loft",
-    place: "JP Nagar",
+    place: "Saptapur, Dharwad",
     tag: "Living · Dining",
     img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
     span: "md:col-span-6",
@@ -59,8 +59,8 @@ const Portfolio = () => (
         </div>
         <div className="md:col-span-4">
           <p className="font-[Outfit] text-base leading-relaxed text-white/65">
-            A small selection from the last 12 months — each one designed with
-            the same configurator you just used above.
+            A small selection from the last 12 months across Hubballi and Dharwad — every project designed
+            with the same configurator you just used above.
           </p>
         </div>
       </div>

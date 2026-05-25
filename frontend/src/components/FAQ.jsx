@@ -19,8 +19,8 @@ const FAQS = [
     a: "Factory manufacturing takes 18–25 days; site installation another 7–10 days. A typical 2BHK is move-in ready in 35–45 days, including civil work.",
   },
   {
-    q: "Do you work outside Bengaluru?",
-    a: "Our factory and studio are in Bengaluru, and we serve all of Karnataka. For projects in Mysuru, Mangaluru and Hubli we work in partnership with vetted local site teams.",
+    q: "Do you work outside Hubballi?",
+    a: "Our factory and studio are in Hubballi, and we serve all of north Karnataka. For projects in Dharwad, Belagavi, Gadag and Haveri we deploy our own site team. Outside the region, we collaborate with vetted local installers.",
   },
   {
     q: "What warranty do I get?",

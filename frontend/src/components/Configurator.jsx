@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import KitchenMockup from "./KitchenMockup";
 import WardrobeMockup from "./WardrobeMockup";
 import LeadCaptureModal from "./LeadCaptureModal";
+import ParallaxStage from "./ParallaxStage";
 import { PresetGrid, KitchenControls, WardrobeControls } from "./ConfiguratorControls";
 import {
   KITCHEN_SWATCHES,
@@ -265,7 +266,12 @@ const Configurator = () => {
         <div className="mt-8 grid gap-8 md:grid-cols-12">
           {/* Canvas */}
           <div className="md:col-span-8">
-            <div className="relative border border-white/10 bg-[#1A1512] p-2">
+            <div className="relative border border-white/10 bg-gradient-to-b from-[#181210] via-[#0F0B09] to-[#06050A] p-2 shadow-[0_40px_120px_-30px_rgba(0,0,0,0.9)]">
+              {/* 3D badge */}
+              <div className="pointer-events-none absolute left-4 top-4 z-20 flex items-center gap-2 bg-black/55 px-2.5 py-1 text-[9px] uppercase tracking-[0.28em] text-[#B8996F] backdrop-blur">
+                <span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-[#B8996F]" />
+                3D Live Preview
+              </div>
               <div className="relative">
                 {showCompare ? (
                   <BeforeAfter
@@ -286,17 +292,21 @@ const Configurator = () => {
                       )
                     }
                   />
-                ) : isKitchen ? (
-                  <KitchenMockup config={kitchen} />
                 ) : (
-                  <WardrobeMockup config={wardrobe} />
+                  <ParallaxStage intensity={5}>
+                    {isKitchen ? (
+                      <KitchenMockup config={kitchen} />
+                    ) : (
+                      <WardrobeMockup config={wardrobe} />
+                    )}
+                  </ParallaxStage>
                 )}
               </div>
 
               {/* Action row */}
               <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 px-4 py-4">
                 <div className="font-[Outfit] text-xs text-white/55">
-                  {hasInteracted ? "Live preview · changes update instantly" : "Tap a preset or swatch to start designing"}
+                  {hasInteracted ? "Move your cursor over the scene · 3D parallax + live recolor" : "Tap a preset or swatch to start designing"}
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <button

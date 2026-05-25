@@ -66,6 +66,20 @@ Section order required:
 - ✅ FAQ accordion, Services bento grid, Portfolio asymmetric grid, Process timeline, Testimonials, Contact form
 - ✅ Warm-minimal × luxe-dark aesthetic with brass (#B8996F) accent throughout
 
+### Iteration 2 (2026-05-25)
+- ✅ Re-located studio identity from "Bengaluru" to **Hubballi** across header, hero, FAQ, process, contact, portfolio (Vidyanagar/Gokul Road/Keshwapur/Navanagar Hubballi + Dharwad), testimonials and meta description.
+- ✅ Configurator upgraded from flat 2D to **modern 3D / isometric**:
+  - Axonometric room shell (back wall + two side walls + perspective floor)
+  - Cabinet/countertop/wood/wardrobe with depth (top, side faces, plinth, returns)
+  - Volumetric window light cones falling onto countertop & wardrobe
+  - Pendant lamps with radial glow halos; brass material gradients on hardware
+  - Marble vein pattern on countertop; tile mortar on backsplash with staggered rows
+  - Floor reflection, plank perspective lines, contact shadow under units
+  - Soft inner vignette + ambient radial light from above
+  - **Parallax tilt** on cursor move (`ParallaxStage` component, 5° max) gives true 3D feel
+  - "3D Live Preview" pulsing badge top-left of canvas
+  - Canvas frame upgraded with layered gradient + heavy drop shadow ("floating stage")
+
 ## Prioritized Backlog
 ### P1 (next iteration)
 - Lead admin dashboard at `/admin/leads` (basic auth, list + export CSV)
