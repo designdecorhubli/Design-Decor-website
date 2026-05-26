@@ -5,23 +5,23 @@ const ITEMS = [
   {
     id: "ananya",
     quote:
-      "The configurator made us feel in control before we even met a designer. Our walnut kitchen looks exactly like the one we built on the homepage — only better in person.",
-    name: "Ananya & Rohit Mehta",
+      "Our walnut kitchen looks exactly like the one we built on the website. Honestly better in person.",
+    name: "Ananya",
     place: "3BHK · Gokul Road, Hubballi",
   },
   {
     id: "vikram",
     quote:
-      "Design Decor delivered a four-bedroom home in 43 days, with not one snag at handover. Their factory-first approach is the real deal.",
-    name: "Vikram Iyer",
+      "Delivered our home on time, no surprises at handover. Their factory-first approach really shows.",
+    name: "Vikram",
     place: "Villa · Vidyagiri, Dharwad",
   },
   {
     id: "priya",
     quote:
-      "I changed my wardrobe finish six times on the website before booking a meeting. The team didn't blink — they helped me settle on Beige Luxury and we love it.",
-    name: "Priya Nair",
-    place: "2BHK · Indiranagar",
+      "I changed my wardrobe finish six times before booking. The team was patient and helped me land on Beige Luxury.",
+    name: "Priya",
+    place: "2BHK · Navanagar, Hubballi",
   },
 ];
 

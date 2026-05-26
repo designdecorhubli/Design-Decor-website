@@ -97,9 +97,9 @@ const Hero = () => {
         <div className="mt-16 grid grid-cols-2 gap-6 border-t border-white/10 pt-8 sm:grid-cols-4">
           {[
             ["12+", "Years Crafting Homes"],
-            ["320+", "Karnataka Residences"],
+            ["100+", "Karnataka Residences"],
             ["97%", "Repeat & Referral"],
-            ["45 days", "Avg. Build Time"],
+            ["20 days", "Avg. Build Time"],
           ].map(([k, v]) => (
             <div key={v}>
               <div className="font-[Cormorant_Garamond] text-3xl text-[#F7F5F0]">{k}</div>
