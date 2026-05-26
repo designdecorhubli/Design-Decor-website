@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import KitchenMockup from "./KitchenMockup";
 import WardrobeMockup from "./WardrobeMockup";
 import LeadCaptureModal from "./LeadCaptureModal";
@@ -93,14 +93,67 @@ const Configurator = () => {
   const [hasInteracted, setHasInteracted] = useState(false);
   const [postSavedToast, setPostSavedToast] = useState(null);
 
-  // After meaningful interaction (5+ changes) trigger lead capture popup once
+  // ---- Lead capture pop-up flow ----
+  // The pop-up auto-opens after meaningful interaction. If the customer dismisses
+  // it without submitting, we snooze it for 2 minutes and re-open it then. Once
+  // the customer submits the form successfully, we never auto-open again.
+  const [leadSubmitted, setLeadSubmitted] = useState(false);
+  const popupShownRef = useRef(false);   // has the popup already been triggered in this session?
+  const snoozeTimerRef = useRef(null);
+
+  const openLeadPopup = (context) => {
+    popupShownRef.current = true;
+    setLeadContext(context);
+    setLeadOpen(true);
+    // Cancel any pending snooze re-open — we're already showing it
+    if (snoozeTimerRef.current) {
+      clearTimeout(snoozeTimerRef.current);
+      snoozeTimerRef.current = null;
+    }
+  };
+
+  const closeLeadPopup = () => {
+    setLeadOpen(false);
+    // If they closed without submitting, schedule a re-open in 2 minutes.
+    // (If they submitted, leadSubmitted will be true and we skip.)
+    if (snoozeTimerRef.current) clearTimeout(snoozeTimerRef.current);
+    snoozeTimerRef.current = setTimeout(() => {
+      // re-check submitted state via the closure-captured setter doesn't help —
+      // use the functional setState pattern by reading from a ref-style flag instead.
+      setLeadSubmitted((submitted) => {
+        if (!submitted) {
+          setLeadContext({ trigger: "interaction" });
+          setLeadOpen(true);
+        }
+        return submitted;
+      });
+      snoozeTimerRef.current = null;
+    }, 120000); // 2 minutes
+  };
+
+  const handleLeadSubmitted = () => {
+    setLeadSubmitted(true);
+    if (snoozeTimerRef.current) {
+      clearTimeout(snoozeTimerRef.current);
+      snoozeTimerRef.current = null;
+    }
+  };
+
+  // Cleanup on unmount
+  useEffect(() => {
+    return () => {
+      if (snoozeTimerRef.current) clearTimeout(snoozeTimerRef.current);
+    };
+  }, []);
+
+  // After meaningful interaction (6 changes) auto-open the popup — but only once,
+  // and never if the customer has already submitted.
   const [changeCount, setChangeCount] = useState(0);
   useEffect(() => {
-    if (changeCount === 6 && !leadOpen) {
-      setLeadContext({ trigger: "interaction" });
-      setLeadOpen(true);
+    if (changeCount >= 6 && !popupShownRef.current && !leadSubmitted && !leadOpen) {
+      openLeadPopup({ trigger: "interaction" });
     }
-  }, [changeCount, leadOpen]);
+  }, [changeCount, leadSubmitted, leadOpen]);
 
   // Load saved designs from localStorage
   useEffect(() => {
@@ -200,11 +253,10 @@ const Configurator = () => {
   };
 
   const submitDesign = () => {
-    setLeadContext({
+    openLeadPopup({
       trigger: "submit",
       design: { design_type: activeTab, config: currentConfig },
     });
-    setLeadOpen(true);
   };
 
   const resetCurrent = () => {
@@ -420,7 +472,8 @@ const Configurator = () => {
 
       <LeadCaptureModal
         open={leadOpen}
-        onClose={() => setLeadOpen(false)}
+        onClose={closeLeadPopup}
+        onSubmitted={handleLeadSubmitted}
         context={leadContext}
       />
     </section>

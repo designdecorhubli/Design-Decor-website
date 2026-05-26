@@ -4,7 +4,7 @@ import { WHATSAPP_NUMBER, WHATSAPP_DIGITS, PROJECT_TYPES, BUDGET_RANGES } from "
 
 const initial = { name: "", phone: "", project_type: "", budget_range: "" };
 
-const LeadCaptureModal = ({ open, onClose, context }) => {
+const LeadCaptureModal = ({ open, onClose, onSubmitted, context }) => {
   const [form, setForm] = useState(initial);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -64,6 +64,7 @@ const LeadCaptureModal = ({ open, onClose, context }) => {
         throw new Error(body?.detail || "Submission failed");
       }
       setSubmitted(true);
+      onSubmitted?.();
     } catch (err) {
       setError(err.message || "Something went wrong. Please try WhatsApp.");
     } finally {
