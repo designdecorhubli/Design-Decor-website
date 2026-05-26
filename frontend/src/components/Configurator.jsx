@@ -284,10 +284,10 @@ const Configurator = () => {
           {/* Canvas */}
           <div className="md:col-span-8">
             <div className="relative border border-white/10 bg-gradient-to-b from-[#181210] via-[#0F0B09] to-[#06050A] p-2 shadow-[0_40px_120px_-30px_rgba(0,0,0,0.9)]">
-              {/* 3D badge */}
+              {/* Live preview badge */}
               <div className="pointer-events-none absolute left-4 top-4 z-20 flex items-center gap-2 bg-black/55 px-2.5 py-1 text-[9px] uppercase tracking-[0.28em] text-[#B8996F] backdrop-blur">
                 <span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-[#B8996F]" />
-                Live Photo Preview
+                3D Live Preview
               </div>
               <div className="relative">
                 {showCompare ? (
@@ -296,24 +296,24 @@ const Configurator = () => {
                     onMove={setComparePos}
                     beforeChild={
                       isKitchen ? (
-                        <KitchenMockup config={baselineConfig} activePresetId={KITCHEN_PRESETS[0].id} />
+                        <KitchenMockup config={baselineConfig} />
                       ) : (
-                        <WardrobeMockup config={baselineConfig} activePresetId={WARDROBE_PRESETS[0].id} />
+                        <WardrobeMockup config={baselineConfig} />
                       )
                     }
                     afterChild={
                       isKitchen ? (
-                        <KitchenMockup config={kitchen} activePresetId={displayedPresetId} />
+                        <KitchenMockup config={kitchen} />
                       ) : (
-                        <WardrobeMockup config={wardrobe} activePresetId={displayedPresetId} />
+                        <WardrobeMockup config={wardrobe} />
                       )
                     }
                   />
                 ) : (
                   isKitchen ? (
-                    <KitchenMockup config={kitchen} activePresetId={displayedPresetId} />
+                    <KitchenMockup config={kitchen} />
                   ) : (
-                    <WardrobeMockup config={wardrobe} activePresetId={displayedPresetId} />
+                    <WardrobeMockup config={wardrobe} />
                   )
                 )}
               </div>

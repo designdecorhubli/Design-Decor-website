@@ -66,6 +66,20 @@ Section order required:
 - ✅ FAQ accordion, Services bento grid, Portfolio asymmetric grid, Process timeline, Testimonials, Contact form
 - ✅ Warm-minimal × luxe-dark aesthetic with brass (#B8996F) accent throughout
 
+### Iteration 5 (2026-05-25) — Refined 3D SVG with procedural textures
+- ✅ Reverted to the 3D isometric SVG configurator (user feedback: the photo "slideshow" felt static; the SVG version is interactive). Scrapped the photo-overlay polygon attempt and the preset-photos gallery.
+- ✅ Upgraded the SVG to look photographic, not "drawn":
+  - **Procedural wood grain** via `feTurbulence` + `feColorMatrix` — tints to whatever wood swatch is selected (Natural Oak, Walnut, Smoked Ash, Honey Teak).
+  - **Procedural marble veining** via a multi-stop SVG `<pattern>` with three flowing stroke layers — tints to the countertop swatch (Carrara, Calacatta Gold, Quartz Grey, Black Granite, Warm Terrazzo).
+  - **Subway-tile mortar pattern** on the backsplash — staggered grout joints with the tile colour applied.
+  - **Brushed-brass gradient** on every handle, faucet, pendant — recolours instantly when the handle swatch changes.
+  - **Pendant light halos** + **volumetric window light cone** + **floor sheen** + **ground contact shadow** + **vignette** + a fine **film-grain overlay** (`feTurbulence` fractalNoise at α 0.08) — together this lifts the visual from "2D drawing" to "rendered photograph".
+  - **Ambient-occlusion drop shadows** on cabinets, countertop, wood island and wardrobe.
+- ✅ Every swatch change is instantly visible across every relevant surface (verified live: pick Dark Luxury → all 11 brass handles became satin nickel in the same render when Satin Nickel was tapped).
+- ✅ Wardrobe SVG matches: laminate face uses both a clean gradient AND a procedural wood-grain overlay so walnut / oak / teak laminates look natural; black / grey laminates stay clean.
+- ✅ Compact material strip stays under the canvas so customers see exactly what they've picked.
+- ✅ Test-ids preserved → frontend test suite + backend regression remain valid.
+
 ### Iteration 4 (2026-05-25) — Photo-realistic preset gallery
 - ✅ **Rebuilt the configurator on a "preset = real photograph" model**, scrapping the unreliable polygon overlay approach (which painted blobs over arbitrary photo regions).
 - Each of the 6 kitchen presets and 5 wardrobe presets now has its own verified-good Unsplash/Pexels photograph (e.g. Modern White Luxury → Pexels 2724749, Walnut Contemporary → Unsplash 1556910103, Matte Grey Premium → Pexels 3214064, Beige Minimal → Unsplash 1565538810643, Dark Luxury → Pexels 2089696, Scandinavian Light → Unsplash 1556910096; wardrobes use Unsplash 1558997519 + Pexels 7535012 + Pexels 271624 with CSS-filter variation across presets).
