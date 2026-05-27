@@ -73,19 +73,20 @@ const Contact = () => {
                 <span>+91 97390 50448</span>
               </a>
               <a
-                href="mailto:hello@designdecor.studio"
+                href="mailto:designdecorhubli@gmail.com"
                 data-testid="contact-email"
                 className="flex items-center gap-3 text-base text-white/85 transition-colors duration-300 hover:text-white"
               >
                 <Mail size={18} strokeWidth={1.6} className="text-[#B8996F]" />
-                <span>hello@designdecor.studio</span>
+                <span>designdecorhubli@gmail.com</span>
               </a>
               <div className="flex items-start gap-3 text-base text-white/85">
                 <MapPin size={18} strokeWidth={1.6} className="mt-1 text-[#B8996F]" />
                 <span>
-                  Design Decor Studio<br />
-                  Vidyanagar, Gokul Road<br />
-                  Hubballi 580020, India
+                  Design Decor Interiors<br />
+                  Shed Number 61, 2nd Gate<br />
+				  Gokul Rd Industrial Estate<br />
+                  Hubballi 580020, India<br />
                 </span>
               </div>
             </div>

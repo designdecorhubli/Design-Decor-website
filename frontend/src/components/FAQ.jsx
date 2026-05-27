@@ -12,11 +12,11 @@ const FAQS = [
   },
   {
     q: "What does a Design Decor project usually cost?",
-    a: "Modular kitchens start at ₹3.5L, wardrobes at ₹85k, and turnkey homes from ₹14L for a 2BHK. Pricing is locked in writing before any work starts.",
+    a: "Modular kitchens start at ₹90K, wardrobes at ₹1.5L, and turnkey homes from ₹3L for a 2BHK. Pricing is locked in writing before any work starts.",
   },
   {
     q: "How long does execution take?",
-    a: "Factory manufacturing takes 18–25 days; site installation another 7–10 days. A typical 2BHK is move-in ready in 35–45 days, including civil work.",
+    a: "Factory manufacturing takes 10–15 days; site installation another 5–10 days. A typical 2BHK is move-in ready in 20–40 days, including civil work.",
   },
   {
     q: "Do you work outside Hubballi?",
@@ -24,7 +24,7 @@ const FAQS = [
   },
   {
     q: "What warranty do I get?",
-    a: "10 years on carcass and hardware, 5 years on lacquer, 2 years on installation. All in writing, transferable to a future owner.",
+    a: "10 years on hardware, lacquer warranty as given by the manufacturing, 2 years on installation. All in writing, transferable to a future owner.",
   },
 ];
 
